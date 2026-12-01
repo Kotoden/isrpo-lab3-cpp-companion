@@ -1,0 +1,15 @@
+{
+  "name": "cpp-companion",
+  "displayName": "C++ Companion",
+  "description": "Переход между исходными и заголовочными файлами C и C++",
+  "version": "1.0.0",
+  "publisher": "kotoden",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [{"command": "cppCompanion.switchFile", "title": "C++ Companion: Перейти к парному файлу"}],
+    "keybindings": [{"command": "cppCompanion.switchFile", "key": "alt+o", "when": "editorTextFocus && resourceScheme == file && (editorLangId == cpp || editorLangId == c)"}]
+  },
+  "scripts": {"test": "node --test test/pairs.test.js", "check": "node --check src/extension.js && node --check src/pairs.js"}
+}

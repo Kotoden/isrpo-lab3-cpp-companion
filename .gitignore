@@ -1,0 +1,5 @@
+.test-profile/
+.test-extensions/
+.test-artifacts/
+*.vsix
+
