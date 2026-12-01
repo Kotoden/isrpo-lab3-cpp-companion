@@ -44,6 +44,9 @@ code --new-window --extensionDevelopmentPath=. demo
 | `src/pairs.js` | Формирование допустимых путей без зависимости от VS Code |
 | `test/pairs.test.js` | Автоматические проверки правил построения путей |
 | `test/integration.js` | Проверки настоящей команды внутри Extension Development Host |
+| `test/pairs_bridge.js` | JSON-мост к настоящей функции JavaScript для Python-тестов |
+| `tests/test_pairs.py` | 13 методов Python unittest для ЛР4 |
+| `docs/` | План тестирования, ручные сценарии и история проверок |
 | `demo/` | Минимальный пример для демонстрации |
 
 `activate(context)` регистрирует команду через API VS Code. Disposable помещается в `context.subscriptions` и освобождается при выгрузке расширения. Команда активируется по запросу, а её код выполняется в Extension Host.
@@ -65,6 +68,23 @@ code --new-window --disable-extensions --disable-workspace-trust --user-data-dir
 ```
 
 Папки тестового профиля игнорируются Git. Изменения настроек пользователя для работы расширения не нужны.
+
+## ЛР4 — unit-тесты плагина
+
+Для ЛР4 используется тот же C++ Companion, что и в ЛР3. Python-тесты проверяют настоящую `candidatePaths` из `src/pairs.js`: `subprocess` запускает Node.js, небольшой мост принимает JSON и возвращает массив путей. Сам алгоритм на Python не дублируется. Проверки находятся внутри методов `unittest.TestCase` и используют `assertEqual`.
+
+Нужны Python 3 и Node.js 20 или новее. Сторонние пакеты и `npm install` не требуются.
+
+```console
+npm test
+python -m unittest discover -s tests -v
+```
+
+Нативный набор содержит 13 проверок, Python-набор — 13 методов. Это два способа проверить один модуль, а не 26 разных возможностей. 7 интеграционных проверок команды в VS Code сохранены отдельно.
+
+- [План тестирования](docs/test-plan.md)
+- [Ручные контрольные сценарии](docs/manual-cases.md)
+- [История появления тестов](docs/CHANGELOG.md)
 
 ## Источники
 

@@ -2,4 +2,5 @@
 .test-extensions/
 .test-artifacts/
 *.vsix
+__pycache__/
 
