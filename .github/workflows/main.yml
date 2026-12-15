@@ -28,9 +28,9 @@ jobs:
         with:
           python-version: '3.14'
       
-      -name: echo_win
-      if: runner.os == 'Windows'
-      run: echo 'Hello, world'
+      - name: echo_win
+        if: runner.os == 'Windows'
+        run: echo 'Hello, world'
 
       - name: Native unit tests
         run: npm test
